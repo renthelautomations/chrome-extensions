@@ -9,6 +9,8 @@
 ![Open source](https://img.shields.io/badge/open-source-111827?style=for-the-badge&logo=github)
 ![Chrome](https://img.shields.io/badge/Chrome-MV3-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white)
 
+### [🌐 Browse the library →](https://renthelautomations.github.io/chrome-extensions/)
+
 [Extensions](#extensions) · [Install](#install) · [Roadmap](#coming-next)
 
 </div>
