@@ -25,18 +25,47 @@
 
 <main class="home">
   <div class="wrap">
-    <h1 class="fade"><svg class="chrome" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M6.68 14A20 20 0 0 1 41.32 14L24 14A10 10 0 0 0 15.34 29Z"/><path fill="#FBBC04" d="M41.32 14A20 20 0 0 1 24 44L32.66 29A10 10 0 0 0 24 14Z"/><path fill="#34A853" d="M24 44A20 20 0 0 1 6.68 14L15.34 29A10 10 0 0 0 32.66 29Z"/><circle cx="24" cy="24" r="10" fill="#fff"/><circle cx="24" cy="24" r="8" fill="#4285F4"/></svg>Chrome extensions <br>that do the busywork.</h1>
+    <h1 class="fade"><span class="sr">Chrome extensions that do the busywork.</span><span aria-hidden="true"><svg class="chrome" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M6.68 14A20 20 0 0 1 41.32 14L24 14A10 10 0 0 0 15.34 29Z"/><path fill="#FBBC04" d="M41.32 14A20 20 0 0 1 24 44L32.66 29A10 10 0 0 0 24 14Z"/><path fill="#34A853" d="M24 44A20 20 0 0 1 6.68 14L15.34 29A10 10 0 0 0 32.66 29Z"/><circle cx="24" cy="24" r="10" fill="#fff"/><circle cx="24" cy="24" r="8" fill="#4285F4"/></svg>Chrome extensions <br>that <span class="rot"><span><span>find leads.</span><span>block ads.</span><span>do the busywork.</span></span></span></span></h1>
     <p class="sub fade" style="--i:1">Free. Open source. No sign-up.</p>
-    <nav class="apps" aria-label="Extensions">
-      <a class="app fade" style="--i:2" href="lead-scraper.html">
-        <img src="assets/maps-lead-scraper/icon.png" width="128" height="128" alt="">
-        <b>Lead Scraper</b><span>Lead generation</span>
-      </a>
-      <a class="app fade" style="--i:3" href="ad-blocker.html">
-        <img src="assets/ad-popup-blocker/icon.png" width="128" height="128" alt="">
-        <b>Ad Blocker</b><span>Privacy</span>
-      </a>
-    </nav>
+  </div>
+
+  <div class="browser grow">
+    <div class="bar">
+      <div class="nav-ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
+      </div>
+      <div class="addr" aria-hidden="true"><b>google.com</b>/maps/search/dentist+in+austin</div>
+      <div class="exts" role="tablist" aria-label="Extensions">
+        <button class="ext" role="tab" id="tab-ls" aria-controls="panel-ls" aria-selected="true" title="Lead Scraper"><img src="assets/maps-lead-scraper/icon.png" alt="Lead Scraper"></button>
+        <button class="ext" role="tab" id="tab-ab" aria-controls="panel-ab" aria-selected="false" tabindex="-1" title="Ad Blocker"><img src="assets/ad-popup-blocker/icon.png" alt="Ad Blocker"></button>
+      </div>
+      <svg class="puzzle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg>
+    </div>
+
+    <div class="view">
+      <div class="panel" id="panel-ls" role="tabpanel" aria-labelledby="tab-ls">
+        <div class="tilt"><img src="assets/maps-lead-scraper/icon.png" width="128" height="128" alt=""></div>
+        <h2>Lead Scraper</h2>
+        <p class="sub">Google Maps in. Clean leads out.</p>
+        <div class="ctas">
+          <a class="btn" href="https://github.com/renthelautomations/google-maps-lead-scraper/releases/latest">Download</a>
+          <a class="more" href="lead-scraper.html">See details</a>
+        </div>
+      </div>
+      <div class="panel" id="panel-ab" role="tabpanel" aria-labelledby="tab-ab" hidden>
+        <div class="tilt"><img src="assets/ad-popup-blocker/icon.png" width="128" height="128" alt=""></div>
+        <h2>Ad Blocker</h2>
+        <p class="sub">Ads, pop-ups and scams, blocked.</p>
+        <div class="ctas">
+          <a class="btn" href="https://github.com/renthelautomations/ad-popup-blocker/releases/latest">Download</a>
+          <a class="more" href="ad-blocker.html">See details</a>
+        </div>
+      </div>
+      <div class="pop" data-for="panel-ls"><img src="assets/maps-lead-scraper/popup.png" width="720" height="1170" alt="Lead Scraper popup after scraping 23 leads"></div>
+      <div class="pop" data-for="panel-ab" hidden><img src="assets/ad-popup-blocker/screenshot-1.png" width="640" height="1230" alt="Ad Blocker popup showing 11 ads blocked"></div>
+    </div>
   </div>
 </main>
 
@@ -48,6 +77,50 @@
 </footer>
 
 <script>
+// extension tabs: icon opens its popup and details
+const tabs = [...document.querySelectorAll('.ext')];
+const addr = document.querySelector('.addr');
+const urls = { 'panel-ls': '<b>google.com</b>/maps/search/dentist+in+austin', 'panel-ab': '<b>moviesite.test</b>/watch/free-movie' };
+function select(t) {
+  tabs.forEach(x => {
+    const on = x === t, id = x.getAttribute('aria-controls');
+    x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+    document.getElementById(id).hidden = !on;
+    document.querySelector('.pop[data-for="' + id + '"]').hidden = !on;
+    if (on) addr.innerHTML = urls[id];
+  });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => select(t));
+  t.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); e.preventDefault(); }
+  });
+});
+
+// rotating headline
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const track = document.querySelector('.rot > span');
+const words = track.children.length;
+const rot = track.parentElement;
+let w = 0;
+const show = i => { track.style.transform = 'translateY(-' + i * 1.1 + 'em)'; rot.style.width = track.children[i].offsetWidth + 'px'; };
+const start = () => { if (reduce) return show(words - 1); show(0); setInterval(() => { w = (w + 1) % words; show(w); }, 2400); };
+document.fonts ? document.fonts.ready.then(start) : start();
+addEventListener('resize', () => show(reduce ? words - 1 : w));
+
+// icon tilt
+document.querySelectorAll('.tilt').forEach(el => {
+  if (reduce) return;
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.classList.add('live');
+    el.style.setProperty('--ry', (x - .5) * 24 + 'deg'); el.style.setProperty('--rx', (.5 - y) * 24 + 'deg');
+    el.style.setProperty('--gx', x * 100 + '%'); el.style.setProperty('--gy', y * 100 + '%');
+  });
+  el.addEventListener('pointerleave', () => { el.classList.remove('live'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+});
+
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
 document.querySelectorAll('.fade, .grow').forEach(el => io.observe(el));
 </script>
