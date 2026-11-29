@@ -11,7 +11,7 @@
 
 ### [🌐 Browse the library →](https://renthelautomations.github.io/chrome-extensions/)
 
-[Extensions](#extensions) · [Install](#install) · [Roadmap](#coming-next)
+[Extensions](#extensions) · [Install](#install)
 
 </div>
 
@@ -126,9 +126,6 @@ Works the same for every extension:
 3. Go to `chrome://extensions` and turn on **Developer mode** (top right).
 4. Click **Load unpacked** and pick the unzipped folder.
 
-## Coming next
-
-Ideas in the pipeline: email finder & verifier, LinkedIn to Sheets, text snippet expander, review monitor.
 Have a request? [Open an issue](https://github.com/renthelautomations/chrome-extensions/issues).
 
 ---
