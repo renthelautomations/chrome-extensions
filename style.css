@@ -67,10 +67,15 @@ code { font: inherit; color: var(--ink); font-weight: 500; }
 .next { text-align: center; padding: 0 0 120px; }
 
 /* footer */
-footer { background: #f5f5f7; color: var(--muted); font-size: 13px; }
-footer .in { max-width: 980px; margin: 0 auto; padding: 22px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-footer nav { display: flex; gap: 20px; }
-footer a:hover { color: var(--ink); text-decoration: underline; }
+footer { color: var(--muted); font-size: 14px; }
+footer .in { max-width: 1120px; margin: 0 auto; padding: 56px 22px 64px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.f-brand { display: inline-flex; align-items: center; gap: 12px; }
+.f-brand img { width: 28px; height: 28px; mix-blend-mode: multiply; }
+.f-brand b { display: block; color: var(--ink); font-weight: 600; font-size: 15px; }
+.f-brand small { font-size: 13px; }
+footer nav { display: flex; gap: 28px; }
+footer nav a { transition: color .2s; }
+footer nav a:hover { color: var(--ink); }
 
 /* motion */
 .js .fade { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
