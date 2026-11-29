@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Scraper · Renthel Extensions</title>
+<meta name="description" content="Turn any Google Maps search into a clean lead list with emails, phones and socials. Free Chrome extension.">
+<link rel="icon" href="assets/maps-lead-scraper/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="nav">
+  <div class="in">
+    <a class="back" href="./">All extensions</a>
+    <nav class="links" aria-label="Main">
+      <a href="ad-blocker.html">Ad Blocker</a>
+      <a href="https://github.com/renthelautomations/google-maps-lead-scraper">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="p-hero">
+    <div class="wrap">
+      <img class="icon fade" src="assets/maps-lead-scraper/icon.png" width="128" height="128" alt="">
+      <h1 class="fade" style="--i:1">Lead Scraper</h1>
+      <p class="sub fade" style="--i:2">Google Maps in. Clean leads out.</p>
+      <div class="ctas fade" style="--i:3">
+        <a class="btn" href="https://github.com/renthelautomations/google-maps-lead-scraper/releases/latest">Download</a>
+        <a class="more" href="#install">How to install</a>
+      </div>
+    </div>
+    <div class="shot grow"><img src="assets/maps-lead-scraper/dashboard.png" width="2160" height="1290" alt="Lead Scraper dashboard with 152 leads"></div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="fade">Every result. One click.</h2>
+      <p class="sub fade" style="--i:1">Search Maps, press start, get the whole list.</p>
+    </div>
+    <div class="facts">
+      <div class="fade"><b>Contacts</b><span>Emails, phones, socials</span></div>
+      <div class="fade" style="--i:1"><b>No duplicates</b><span>Skips leads you have</span></div>
+      <div class="fade" style="--i:2"><b>Bulk search</b><span>Many cities at once</span></div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <h2 class="fade">Know who to call first.</h2>
+      <p class="sub fade" style="--i:1">Website health, ratings and hours on every lead.</p>
+    </div>
+    <div class="shot grow"><img src="assets/maps-lead-scraper/lead-details.png" width="2160" height="1290" alt="Lead details with phone, rating, hours and address" loading="lazy"></div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="fade">Straight to Sheets.</h2>
+      <p class="sub fade" style="--i:1">Copy into Google Sheets or download a CSV.</p>
+    </div>
+    <div class="pair">
+      <img class="grow" src="assets/maps-lead-scraper/popup.png" width="720" height="1170" alt="Popup showing 23 leads and export buttons" loading="lazy">
+      <img class="grow" src="assets/maps-lead-scraper/popup-dark.png" width="720" height="1106" alt="Popup in dark mode while scraping" loading="lazy">
+    </div>
+  </section>
+
+  <section class="band white" id="install">
+    <div class="wrap">
+      <h2 class="fade">Install in a minute.</h2>
+    </div>
+    <div class="steps">
+      <div class="fade"><b>Download</b><p>Get the <code>.zip</code> from the latest release.</p></div>
+      <div class="fade" style="--i:1"><b>Unzip</b><p>Keep the folder somewhere safe.</p></div>
+      <div class="fade" style="--i:2"><b>Developer mode</b><p>Turn it on in <code>chrome://extensions</code>.</p></div>
+      <div class="fade" style="--i:3"><b>Load unpacked</b><p>Pick the folder. Done.</p></div>
+    </div>
+    <div class="ctas" style="margin-top:64px">
+      <a class="btn" href="https://github.com/renthelautomations/google-maps-lead-scraper/releases/latest">Download Lead Scraper</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Renthel Automations · MIT license</span>
+    <nav aria-label="Footer"><a href="./">All extensions</a><a href="https://github.com/renthelautomations/google-maps-lead-scraper">Source</a></nav>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.fade, .grow').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

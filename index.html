@@ -4,241 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Renthel Extensions</title>
-<meta name="description" content="Free, open-source Chrome extensions that do the busywork: a Google Maps lead scraper and an ad and popup blocker.">
+<meta name="description" content="Free, open-source Chrome extensions that do the busywork.">
 <link rel="icon" href="assets/maps-lead-scraper/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --paper: #fbfbfd; --white: #ffffff; --ink: #1d1d1f; --muted: #6e6e73;
-  --blue: #0071e3; --blue-hover: #0077ed; --link: #0066cc;
-  --night: #000000; --night-ink: #f5f5f7; --night-muted: #86868b; --night-link: #2997ff;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, system-ui, sans-serif;
-  --ease: cubic-bezier(.25,.1,.25,1);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.47 var(--font); letter-spacing: -.022em; -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
-
-/* nav */
-.nav { position: sticky; top: 0; z-index: 10; background: rgba(251,251,253,.86); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
-.nav .in { max-width: 1024px; margin: 0 auto; padding: 0 22px; height: 48px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
-.nav .mark { font-weight: 600; font-size: 15px; }
-.nav .links { display: flex; gap: 28px; opacity: .85; }
-.nav .links a:hover { color: var(--link); }
-
-/* shared */
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; text-align: center; }
-h1, h2 { font-weight: 600; letter-spacing: -.03em; margin: 0; }
-h1 { font-size: clamp(40px, 6.4vw, 80px); line-height: 1.05; }
-h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1.07; }
-.sub { font-size: clamp(19px, 2vw, 28px); line-height: 1.2; color: var(--muted); margin: 14px 0 0; letter-spacing: -.015em; }
-.ctas { display: flex; gap: 22px; justify-content: center; align-items: center; margin-top: 28px; flex-wrap: wrap; }
-.btn { display: inline-block; background: var(--blue); color: #fff; padding: 11px 22px; border-radius: 980px; font-size: 17px; transition: background .2s, transform .2s var(--ease); }
-.btn:hover { background: var(--blue-hover); }
-.btn:active { transform: scale(.97); }
-.more { color: var(--link); font-size: 17px; }
-.more:hover { text-decoration: underline; }
-.more::after { content: " ›"; }
-.icon { width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 16px; }
-
-/* hero */
-.hero { padding: 96px 0 0; }
-.shot { max-width: 1120px; margin: 64px auto 0; padding: 0 22px; }
-.shot img { border-radius: 18px; }
-
-/* product sections */
-.light { background: var(--white); padding: 140px 0; margin-top: 140px; }
-.dark { background: var(--night); color: var(--night-ink); padding: 140px 0; }
-.dark .sub { color: var(--night-muted); }
-.dark .more { color: var(--night-link); }
-
-/* three short facts */
-.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 880px; margin: 88px auto 0; padding: 0 22px; text-align: center; }
-.facts b { display: block; font-size: clamp(28px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.03em; }
-.facts span { color: var(--muted); }
-.dark .facts span { color: var(--night-muted); }
-
-/* demo */
-.demo { max-width: 880px; margin: 64px auto 0; padding: 0 22px; }
-.site { background: #15161a; border-radius: 18px; overflow: hidden; position: relative; text-align: left; font-size: 14px; color: #e6e8ec; }
-.site .bar { display: flex; gap: 8px; align-items: center; padding: 14px 18px; background: #1f2026; }
-.site .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3b42; }
-.site .bar span { margin-left: 12px; color: #8a8d96; font-size: 13px; }
-.site .body { display: grid; grid-template-columns: 1fr 170px; gap: 14px; padding: 18px; }
-.video { aspect-ratio: 16/9; background: #000; border-radius: 10px; display: grid; place-items: center; }
-.video::after { content: ""; border-left: 22px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; opacity: .9; }
-.side { display: grid; gap: 14px; align-content: start; }
-.junk { transition: opacity .45s var(--ease), transform .45s var(--ease); }
-.ad { border-radius: 10px; display: grid; place-items: center; font-weight: 700; text-align: center; padding: 10px; }
-.ad.wide { background: #9c4f12; color: #fff; height: 64px; margin-top: 14px; }
-.ad.box { background: #a3154f; color: #fff; height: 110px; font-size: 12px; }
-.ad.box.g { background: #1f6b2a; }
-.pop { position: absolute; inset: 0; background: rgba(0,0,0,.5); display: grid; place-items: center; }
-.pop div { background: #fff; color: #111; border-radius: 14px; padding: 22px 28px; text-align: center; }
-.pop b { display: block; font-size: 18px; margin-bottom: 4px; }
-.cookie { position: absolute; left: 14px; right: 14px; bottom: 14px; background: #fff; color: #111; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.cookie span { background: #111; color: #fff; border-radius: 8px; padding: 6px 12px; font-size: 12px; white-space: nowrap; }
-.clean .junk { opacity: 0; transform: scale(.97); pointer-events: none; }
-.toggle { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 14px; margin-top: 32px; font-size: 17px; color: var(--night-ink); }
-.toggle i { width: 51px; height: 31px; border-radius: 16px; background: #39393d; position: relative; transition: background .25s; flex: none; }
-.toggle i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; transition: transform .25s var(--ease); }
-.toggle[aria-checked="true"] i { background: #30d158; }
-.toggle[aria-checked="true"] i::after { transform: translateX(20px); }
-
-/* install */
-.install { padding: 140px 0; }
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; max-width: 980px; margin: 64px auto 0; padding: 0 22px; }
-.steps b { display: block; font-size: 21px; font-weight: 600; margin-bottom: 6px; letter-spacing: -.02em; }
-.steps p { margin: 0; color: var(--muted); }
-code { font: inherit; color: var(--ink); font-weight: 500; }
-
-/* footer */
-footer { background: #f5f5f7; color: var(--muted); font-size: 13px; }
-footer .in { max-width: 980px; margin: 0 auto; padding: 24px 22px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-footer nav { display: flex; gap: 20px; }
-footer a:hover { color: var(--ink); text-decoration: underline; }
-
-/* motion */
-.js .fade { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
-.js .fade.in { opacity: 1; transform: none; }
-.js .grow { transform: scale(.94); opacity: 0; transition: transform 1.2s var(--ease), opacity 1s var(--ease); }
-.js .grow.in { transform: none; opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
-  .js .fade, .js .grow { opacity: 1; transform: none; }
-}
-
-@media (max-width: 734px) {
-  .nav .links { gap: 18px; } .nav .links .opt { display: none; }
-  .hero { padding-top: 64px; }
-  h1 { font-size: 30px; } h1 br { display: none; }
-  .light, .dark { padding: 96px 0; } .light { margin-top: 96px; }
-  .shot, .demo { margin-top: 40px; }
-  .shot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; } .shot img, .site { border-radius: 12px; }
-  .facts { grid-template-columns: 1fr; gap: 28px; margin-top: 56px; }
-  .site .body { grid-template-columns: 1fr 90px; }
-  .ad.box { height: 70px; font-size: 10px; }
-  .steps { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
-  .install { padding: 96px 0; }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
 
 <header class="nav">
   <div class="in">
-    <a class="mark" href="#">Renthel</a>
+    <a class="mark" href="./">Renthel</a>
     <nav class="links" aria-label="Main">
-      <a href="#lead-scraper">Lead Scraper</a>
-      <a href="#ad-blocker">Ad Blocker</a>
-      <a class="opt" href="#install">Install</a>
       <a href="https://github.com/renthelautomations/chrome-extensions">GitHub</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <h1 class="fade">Chrome extensions <br>that do the busywork.</h1>
-      <p class="sub fade" style="--i:1">Free. Open source. No sign-up.</p>
-      <div class="ctas fade" style="--i:2">
-        <a class="btn" href="#lead-scraper">See the extensions</a>
-        <a class="more" href="#install">How to install</a>
-      </div>
-    </div>
-    <div class="shot grow"><img src="assets/maps-lead-scraper/dashboard.png" width="2160" height="1290" alt="Maps Lead Scraper dashboard with 152 leads"></div>
-  </section>
-
-  <section class="light" id="lead-scraper">
-    <div class="wrap">
-      <img class="icon fade" src="assets/maps-lead-scraper/icon.png" width="128" height="128" alt="">
-      <h2 class="fade" style="--i:1">Lead Scraper</h2>
-      <p class="sub fade" style="--i:2">Google Maps in. Clean leads out.</p>
-      <div class="ctas fade" style="--i:3">
-        <a class="btn" href="https://github.com/renthelautomations/google-maps-lead-scraper/releases/latest">Download</a>
-        <a class="more" href="https://github.com/renthelautomations/google-maps-lead-scraper">Learn more</a>
-      </div>
-    </div>
-    <div class="shot grow"><img src="assets/maps-lead-scraper/lead-details.png" width="2160" height="1290" alt="Lead details with phone, rating, hours and address" loading="lazy"></div>
-    <div class="facts">
-      <div class="fade"><b>One click</b><span>Every result in a search</span></div>
-      <div class="fade" style="--i:1"><b>Contacts</b><span>Emails, phones, socials</span></div>
-      <div class="fade" style="--i:2"><b>Sheets</b><span>Or CSV, ready to use</span></div>
-    </div>
-  </section>
-
-  <section class="dark" id="ad-blocker">
-    <div class="wrap">
-      <img class="icon fade" src="assets/ad-popup-blocker/icon.png" width="128" height="128" alt="">
-      <h2 class="fade" style="--i:1">Ad Blocker</h2>
-      <p class="sub fade" style="--i:2">The web, minus the junk.</p>
-      <div class="ctas fade" style="--i:3">
-        <a class="btn" href="https://github.com/renthelautomations/ad-popup-blocker/releases/latest">Download</a>
-        <a class="more" href="https://github.com/renthelautomations/ad-popup-blocker">Learn more</a>
-      </div>
-    </div>
-    <div class="demo grow">
-      <div class="site" id="site" data-ui aria-label="Sample website with ads">
-        <div class="bar"><i></i><i></i><i></i><span>moviesite.test</span></div>
-        <div class="body">
-          <div><div class="video"></div><div class="ad wide junk">HOT DEALS · CLICK HERE</div></div>
-          <div class="side"><div class="ad box junk">YOU WON A FREE PHONE</div><div class="ad box g junk">LOSE 10 KG FAST</div></div>
-        </div>
-        <div class="cookie junk">We use cookies for everything. <span>Accept all</span></div>
-        <div class="pop junk"><div><b>Wait! Don't go</b>Claim your prize now.</div></div>
-      </div>
-    </div>
-    <div class="wrap">
-      <button class="toggle" role="switch" aria-checked="false" id="toggle"><i></i><span>Turn on Ad Blocker</span></button>
-    </div>
-    <div class="facts">
-      <div class="fade"><b>Ads</b><span>And trackers, gone</span></div>
-      <div class="fade" style="--i:1"><b>Pop-ups</b><span>Closed before you see them</span></div>
-      <div class="fade" style="--i:2"><b>Scams</b><span>Fake CAPTCHAs flagged</span></div>
-    </div>
-  </section>
-
-  <section class="install" id="install">
-    <div class="wrap">
-      <h2 class="fade">Install in a minute.</h2>
-      <p class="sub fade" style="--i:1">Same four steps for both.</p>
-    </div>
-    <div class="steps">
-      <div class="fade"><b>Download</b><p>Get the <code>.zip</code> from the latest release.</p></div>
-      <div class="fade" style="--i:1"><b>Unzip</b><p>Keep the folder somewhere safe.</p></div>
-      <div class="fade" style="--i:2"><b>Developer mode</b><p>Turn it on in <code>chrome://extensions</code>.</p></div>
-      <div class="fade" style="--i:3"><b>Load unpacked</b><p>Pick the folder. Done.</p></div>
-    </div>
-  </section>
+<main class="home">
+  <div class="wrap">
+    <h1 class="fade">Chrome extensions <br>that do the busywork.</h1>
+    <p class="sub fade" style="--i:1">Free. Open source. No sign-up.</p>
+    <nav class="apps" aria-label="Extensions">
+      <a class="app fade" style="--i:2" href="lead-scraper.html">
+        <img src="assets/maps-lead-scraper/icon.png" width="128" height="128" alt="">
+        <b>Lead Scraper</b><span>Lead generation</span>
+      </a>
+      <a class="app fade" style="--i:3" href="ad-blocker.html">
+        <img src="assets/ad-popup-blocker/icon.png" width="128" height="128" alt="">
+        <b>Ad Blocker</b><span>Privacy</span>
+      </a>
+    </nav>
+  </div>
 </main>
 
 <footer>
   <div class="in">
     <span>© 2026 Renthel Automations</span>
-    <nav aria-label="Footer">
-      <a href="https://github.com/renthelautomations/google-maps-lead-scraper">Lead Scraper</a>
-      <a href="https://github.com/renthelautomations/ad-popup-blocker">Ad Blocker</a>
-      <a href="https://github.com/renthelautomations/chrome-extensions/issues">Request a tool</a>
-    </nav>
+    <nav aria-label="Footer"><a href="https://github.com/renthelautomations/chrome-extensions/issues">Request a tool</a></nav>
   </div>
 </footer>
 
 <script>
-const t = document.getElementById('toggle'), site = document.getElementById('site');
-t.addEventListener('click', () => {
-  const on = t.getAttribute('aria-checked') !== 'true';
-  t.setAttribute('aria-checked', on);
-  site.classList.toggle('clean', on);
-  t.querySelector('span').textContent = on ? 'Ad Blocker is on' : 'Turn on Ad Blocker';
-});
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
 document.querySelectorAll('.fade, .grow').forEach(el => io.observe(el));
 </script>
 </body>

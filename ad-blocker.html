@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Blocker · Renthel Extensions</title>
+<meta name="description" content="Blocks ads, trackers, pop-ups, cookie banners and fake-CAPTCHA scams. Free Chrome extension.">
+<link rel="icon" href="assets/ad-popup-blocker/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.demo { max-width: 880px; margin: 64px auto 0; padding: 0 22px; }
+.site { background: #15161a; border-radius: 18px; overflow: hidden; position: relative; font-size: 14px; color: #e6e8ec; }
+.site .bar { display: flex; gap: 8px; align-items: center; padding: 14px 18px; background: #1f2026; }
+.site .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3b42; }
+.site .bar span { margin-left: 12px; color: #8a8d96; font-size: 13px; }
+.site .body { display: grid; grid-template-columns: 1fr 170px; gap: 14px; padding: 18px; }
+.video { aspect-ratio: 16/9; background: #000; border-radius: 10px; display: grid; place-items: center; }
+.video::after { content: ""; border-left: 22px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; opacity: .9; }
+.side { display: grid; gap: 14px; align-content: start; }
+.junk { transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.ad { border-radius: 10px; display: grid; place-items: center; font-weight: 700; text-align: center; padding: 10px; }
+.ad.wide { background: #9c4f12; color: #fff; height: 64px; margin-top: 14px; }
+.ad.box { background: #a3154f; color: #fff; height: 110px; font-size: 12px; }
+.ad.box.g { background: #1f6b2a; }
+.pop { position: absolute; inset: 0; background: rgba(0,0,0,.5); display: grid; place-items: center; }
+.pop div { background: #fff; color: #111; border-radius: 14px; padding: 22px 28px; text-align: center; }
+.pop b { display: block; font-size: 18px; margin-bottom: 4px; }
+.cookie { position: absolute; left: 14px; right: 14px; bottom: 14px; background: #fff; color: #111; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cookie span { background: #111; color: #fff; border-radius: 8px; padding: 6px 12px; font-size: 12px; white-space: nowrap; }
+.clean .junk { opacity: 0; transform: scale(.97); pointer-events: none; }
+.toggle { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 14px; margin-top: 32px; font-size: 17px; }
+.toggle i { width: 51px; height: 31px; border-radius: 16px; background: #39393d; position: relative; transition: background .25s; flex: none; }
+.toggle i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; transition: transform .25s var(--ease); }
+.toggle[aria-checked="true"] i { background: #30d158; }
+.toggle[aria-checked="true"] i::after { transform: translateX(20px); }
+@media (max-width: 734px) { .site { border-radius: 12px; } .site .body { grid-template-columns: 1fr 90px; } .ad.box { height: 70px; font-size: 10px; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="nav">
+  <div class="in">
+    <a class="back" href="./">All extensions</a>
+    <nav class="links" aria-label="Main">
+      <a href="lead-scraper.html">Lead Scraper</a>
+      <a href="https://github.com/renthelautomations/ad-popup-blocker">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="p-hero">
+    <div class="wrap">
+      <img class="icon fade" src="assets/ad-popup-blocker/icon.png" width="128" height="128" alt="">
+      <h1 class="fade" style="--i:1">Ad Blocker</h1>
+      <p class="sub fade" style="--i:2">Ads, pop-ups and scams, blocked.</p>
+      <div class="ctas fade" style="--i:3">
+        <a class="btn" href="https://github.com/renthelautomations/ad-popup-blocker/releases/latest">Download</a>
+        <a class="more" href="#install">How to install</a>
+      </div>
+    </div>
+    <div class="demo grow">
+      <div class="site" id="site" data-ui aria-label="Sample website with ads">
+        <div class="bar"><i></i><i></i><i></i><span>moviesite.test</span></div>
+        <div class="body">
+          <div><div class="video"></div><div class="ad wide junk">HOT DEALS · CLICK HERE</div></div>
+          <div class="side"><div class="ad box junk">YOU WON A FREE PHONE</div><div class="ad box g junk">LOSE 10 KG FAST</div></div>
+        </div>
+        <div class="cookie junk">We use cookies for everything. <span>Accept all</span></div>
+        <div class="pop junk"><div><b>Wait! Don't go</b>Claim your prize now.</div></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <button class="toggle" role="switch" aria-checked="false" id="toggle"><i></i><span>Turn on Ad Blocker</span></button>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="fade">Quiet by default.</h2>
+      <p class="sub fade" style="--i:1">It handles the noise before you see it.</p>
+    </div>
+    <div class="facts">
+      <div class="fade"><b>Ads</b><span>And trackers, gone</span></div>
+      <div class="fade" style="--i:1"><b>Pop-ups</b><span>Closed for you</span></div>
+      <div class="fade" style="--i:2"><b>Cookie banners</b><span>"Reject all", clicked</span></div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <h2 class="fade">Scams, flagged.</h2>
+      <p class="sub fade" style="--i:1">Fake "verify you are human" pages get a warning.</p>
+    </div>
+    <div class="shot grow"><img src="assets/ad-popup-blocker/screenshot-3.png" width="1280" height="800" alt="Scam warning over a fake verify-you-are-human page" loading="lazy"></div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="fade">Light or dark.</h2>
+      <p class="sub fade" style="--i:1">Every switch in one simple popup.</p>
+    </div>
+    <div class="pair">
+      <img class="grow" src="assets/ad-popup-blocker/screenshot-1.png" width="640" height="1230" alt="Ad Blocker popup in light mode" loading="lazy">
+      <img class="grow" src="assets/ad-popup-blocker/screenshot-2.png" width="640" height="1230" alt="Ad Blocker popup in dark mode" loading="lazy">
+    </div>
+  </section>
+
+  <section class="band white" id="install">
+    <div class="wrap">
+      <h2 class="fade">Install in a minute.</h2>
+    </div>
+    <div class="steps">
+      <div class="fade"><b>Download</b><p>Get the <code>.zip</code> from the latest release.</p></div>
+      <div class="fade" style="--i:1"><b>Unzip</b><p>Keep the folder somewhere safe.</p></div>
+      <div class="fade" style="--i:2"><b>Developer mode</b><p>Turn it on in <code>chrome://extensions</code>.</p></div>
+      <div class="fade" style="--i:3"><b>Load unpacked</b><p>Pick the folder. Done.</p></div>
+    </div>
+    <div class="ctas" style="margin-top:64px">
+      <a class="btn" href="https://github.com/renthelautomations/ad-popup-blocker/releases/latest">Download Ad Blocker</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Renthel Automations · GPL-3.0 license</span>
+    <nav aria-label="Footer"><a href="./">All extensions</a><a href="https://github.com/renthelautomations/ad-popup-blocker">Source</a></nav>
+  </div>
+</footer>
+
+<script>
+const t = document.getElementById('toggle'), site = document.getElementById('site');
+t.addEventListener('click', () => {
+  const on = t.getAttribute('aria-checked') !== 'true';
+  t.setAttribute('aria-checked', on);
+  site.classList.toggle('clean', on);
+  t.querySelector('span').textContent = on ? 'Ad Blocker is on' : 'Turn on Ad Blocker';
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.fade, .grow').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
