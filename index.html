@@ -8,448 +8,238 @@
 <link rel="icon" href="assets/maps-lead-scraper/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0f1f10; --surface: #162a17; --surface-2: #1f3820; --deep: #0a150b;
-  --ink: #ffffff; --muted: #a7b0a7; --accent: #c6f19d; --accent-ink: #0f1f10;
-  --black: #000000; --white: #ffffff;
-  --t1: #1d3b1e; --t2: #2c5529; --t3: #4f7d3f; --t4: #8fc06a;
-  --gap: 8px; --edge: 10px; --r: 8px;
-  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
-  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  --step-statement: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
-  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
-  --step-display: clamp(5.5rem, 14.4vw, 13.75rem);
-  --ease: cubic-bezier(.2,.7,.2,1);
+  --paper: #fbfbfd; --white: #ffffff; --ink: #1d1d1f; --muted: #6e6e73;
+  --blue: #0071e3; --blue-hover: #0077ed; --link: #0066cc;
+  --night: #000000; --night-ink: #f5f5f7; --night-muted: #86868b; --night-link: #2997ff;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, system-ui, sans-serif;
+  --ease: cubic-bezier(.25,.1,.25,1);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--step-body)/1.5 Jost, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.page { padding: 0 var(--edge); }
-.tile { background: var(--surface); border-radius: var(--r); padding: 22px; position: relative; overflow: hidden; }
-.photo { padding: 0; }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: var(--r); background: var(--accent); color: var(--accent-ink); font: 500 var(--step-body) Jost, sans-serif; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s var(--ease), background .2s; }
-.btn:hover { transform: translateY(-2px); background: #d8f8b8; }
-.btn:active { transform: translateY(0) scale(.98); }
-.btn.dark { background: var(--bg); color: var(--ink); }
-.btn.dark:hover { background: var(--black); }
-.arrow { transition: transform .2s var(--ease); } .btn:hover .arrow, a:hover > .arrow { transform: translateX(4px); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.47 var(--font); letter-spacing: -.022em; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 
-/* ---------- hero board ---------- */
-.hero { height: 100svh; min-height: 760px; display: grid; grid-template-rows: 170px 64px minmax(0, 1fr); gap: var(--gap); padding: var(--edge) 0; }
-.band { display: flex; align-items: center; justify-content: center; padding: 0; background: var(--deep); }
-.band span { font: 700 var(--step-display)/.9 Jost, sans-serif; letter-spacing: -.04em; text-transform: uppercase; white-space: nowrap; }
-.links { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
-.links a { background: var(--surface); border-radius: var(--r); padding: 18px 22px; text-decoration: none; display: flex; justify-content: space-between; align-items: center; transition: background .2s; }
-.links a:hover { background: var(--surface-2); }
-.main { min-height: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
-.rail-l { grid-column: 1 / 3; display: grid; grid-template-rows: 1fr 1fr; gap: var(--gap); }
-.facts { list-style: none; margin: 0; display: grid; align-content: space-between; font-size: var(--step-small); background: var(--surface-2); }
-.facts li { display: flex; justify-content: space-between; gap: 8px; } .facts b { font-weight: 500; }
-.centre { grid-column: 3 / 11; padding: 0; }
-.centre img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; animation: drift 24s ease-in-out infinite alternate; }
-.statement { position: absolute; left: 0; bottom: 0; width: min(640px, 78%); background: var(--bg); border-radius: 0 var(--r) 0 0; padding: 28px 28px 24px 24px; }
-.statement h1 { font: 500 var(--step-statement)/1.15 Jost, sans-serif; letter-spacing: -.01em; margin: 0 0 18px; }
-.statement p { margin: 0; color: var(--muted); }
-.rail-r { grid-column: 11 / 13; display: grid; grid-template-rows: repeat(4, 1fr) 1.4fr; gap: var(--gap); }
-.rail-r .tile { font-size: var(--step-small); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
-.rail-r .tile b { font: 500 var(--step-statement)/1 Jost, sans-serif; }
-.c1 { background: var(--t4); color: var(--accent-ink); } .c2 { background: var(--t3); } .c3 { background: var(--t2); } .c4 { background: var(--t1); }
-.go { background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: background .2s; }
-.go:hover { background: #d8f8b8; }
-.go b { font-size: var(--step-statement); }
-@keyframes drift { from { transform: scale(1); } to { transform: scale(1.06) translate(-1%, -1%); } }
+/* nav */
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(251,251,253,.86); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+.nav .in { max-width: 1024px; margin: 0 auto; padding: 0 22px; height: 48px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+.nav .mark { font-weight: 600; font-size: 15px; }
+.nav .links { display: flex; gap: 28px; opacity: .85; }
+.nav .links a:hover { color: var(--link); }
 
-/* ---------- marquee ---------- */
-.marquee { overflow: hidden; padding: 120px 0 0; margin: 0 calc(var(--edge) * -1); }
-.marquee .track { display: flex; width: max-content; animation: slide 38s linear infinite; }
-.marquee:hover .track { animation-play-state: paused; }
-.marquee span { font: 700 var(--step-display)/.9 Jost, sans-serif; letter-spacing: -.04em; text-transform: uppercase; padding-right: .35em; white-space: nowrap; }
-.marquee span i { font-style: normal; color: var(--accent); }
-@keyframes slide { to { transform: translateX(-50%); } }
+/* shared */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; text-align: center; }
+h1, h2 { font-weight: 600; letter-spacing: -.03em; margin: 0; }
+h1 { font-size: clamp(40px, 6.4vw, 80px); line-height: 1.05; }
+h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1.07; }
+.sub { font-size: clamp(19px, 2vw, 28px); line-height: 1.2; color: var(--muted); margin: 14px 0 0; letter-spacing: -.015em; }
+.ctas { display: flex; gap: 22px; justify-content: center; align-items: center; margin-top: 28px; flex-wrap: wrap; }
+.btn { display: inline-block; background: var(--blue); color: #fff; padding: 11px 22px; border-radius: 980px; font-size: 17px; transition: background .2s, transform .2s var(--ease); }
+.btn:hover { background: var(--blue-hover); }
+.btn:active { transform: scale(.97); }
+.more { color: var(--link); font-size: 17px; }
+.more:hover { text-decoration: underline; }
+.more::after { content: " ›"; }
+.icon { width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 16px; }
 
-/* ---------- sections ---------- */
-section { padding: 120px 0 0; }
-.head-row { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 56px; padding: 0 14px; }
-h2 { font: 700 var(--step-head)/.95 Jost, sans-serif; letter-spacing: -.03em; text-transform: uppercase; margin: 0; }
-h2 .soft { color: var(--muted); display: block; }
-.lede { color: var(--ink); max-width: 46ch; margin: 18px 0 0; }
+/* hero */
+.hero { padding: 96px 0 0; }
+.shot { max-width: 1120px; margin: 64px auto 0; padding: 0 22px; }
+.shot img { border-radius: 18px; }
 
-/* extensions: tabs + bands */
-.shelf { display: grid; grid-template-columns: 220px 1fr; gap: var(--gap); }
-.tabs { display: grid; gap: 6px; align-content: start; }
-.tab { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: var(--r); background: var(--surface); transition: background .2s; }
-.tab img { width: 40px; height: 40px; border-radius: 8px; }
-.tab b { display: block; font-weight: 500; } .tab small { font-size: var(--step-small); color: var(--muted); }
-.tab:hover { background: var(--surface-2); }
-.tab[aria-selected="true"] { background: var(--white); color: var(--accent-ink); }
-.tab[aria-selected="true"] small { color: #4a564a; }
-.panel { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
-.panel[hidden] { display: none; }
-.bands { grid-column: 1 / 8; display: grid; gap: 4px; align-content: start; }
-.bands div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; min-height: 76px; padding: 14px 22px; border-radius: var(--r); background: var(--surface); }
-.bands div:nth-child(even) { background: var(--surface-2); }
-.bands b { font-weight: 500; } .bands span { color: var(--muted); font-size: var(--step-small); text-align: right; }
-.bands .act { background: none !important; padding: 18px 0 0; min-height: 0; justify-content: start; grid-template-columns: auto auto; }
-.bands .act a.plain { color: var(--ink); font-size: var(--step-small); text-underline-offset: 4px; }
-.pics { grid-column: 8 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
-.pics .photo { aspect-ratio: 3 / 5; }
+/* product sections */
+.light { background: var(--white); padding: 140px 0; margin-top: 140px; }
+.dark { background: var(--night); color: var(--night-ink); padding: 140px 0; }
+.dark .sub { color: var(--night-muted); }
+.dark .more { color: var(--night-link); }
 
-/* live demo */
-.demo { display: grid; grid-template-columns: 62fr 38fr; gap: var(--gap); max-width: 1180px; }
-.site { background: #101216; color: #e6e8ec; border-radius: var(--r); min-height: 560px; position: relative; overflow: hidden; font-size: 15px; }
-.site .bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: #1b1e25; font-weight: 700; }
-.site .bar small { font-weight: 400; color: #8a90a0; }
-.site .body { display: grid; grid-template-columns: 1fr 150px; gap: 12px; padding: 16px; }
-.video { background: #000; border-radius: 6px; aspect-ratio: 16/9; display: grid; place-items: center; }
-.video::after { content: ""; border-left: 26px solid #3d63dd; border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
-.ad { border-radius: 6px; display: grid; place-items: center; font-weight: 700; text-align: center; transition: opacity .35s, transform .35s var(--ease); }
-.ad.banner { background: #9c4f12; color: #fff; height: 74px; margin-top: 12px; grid-column: 1; }
-.side { display: grid; gap: 12px; align-content: start; }
-.ad.box { background: #c2185b; color: #fff; height: 120px; font-size: 13px; padding: 8px; }
-.ad.box.alt { background: #2e7d32; }
-.pop { position: absolute; inset: 0; background: rgba(0,0,0,.55); display: grid; place-items: center; transition: opacity .35s; }
-.pop div { background: #fff; color: #111; border-radius: 10px; padding: 22px 26px; text-align: center; max-width: 260px; }
-.pop b { display: block; font-size: 20px; margin-bottom: 6px; }
-.cookie { position: absolute; left: 12px; right: 12px; bottom: 12px; background: #fff; color: #111; border-radius: 8px; padding: 14px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: center; transition: opacity .35s, transform .35s var(--ease); }
-.cookie span { background: #111; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 13px; white-space: nowrap; }
-.notif { position: absolute; top: 56px; left: 16px; background: #fff; color: #111; border-radius: 8px; padding: 12px 14px; width: 250px; font-size: 13px; transition: opacity .35s, transform .35s var(--ease); }
-.notif b { display: block; font-size: 14px; }
-.gone { opacity: 0 !important; transform: scale(.96); pointer-events: none; }
-.controls { background: var(--surface); border-radius: var(--r); padding: 22px; display: flex; flex-direction: column; gap: 6px; }
-.count { font: 700 var(--step-head)/1 Jost, sans-serif; letter-spacing: -.03em; }
-.count-label { color: var(--muted); margin-bottom: 18px; }
-.switch { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 16px; border-radius: var(--r); background: var(--surface-2); transition: background .2s; }
-.switch:hover { background: var(--t2); }
-.switch i { width: 44px; height: 26px; border-radius: 13px; background: #3b4b3b; position: relative; transition: background .2s; flex: none; }
-.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .25s var(--ease); }
-.switch[aria-checked="true"] i { background: var(--accent); }
-.switch[aria-checked="true"] i::after { transform: translateX(18px); background: var(--accent-ink); }
-.controls .btn { margin-top: auto; justify-content: center; }
+/* three short facts */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 880px; margin: 88px auto 0; padding: 0 22px; text-align: center; }
+.facts b { display: block; font-size: clamp(28px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.03em; }
+.facts span { color: var(--muted); }
+.dark .facts span { color: var(--night-muted); }
 
-/* install accordion */
-.intro { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); margin-bottom: 64px; padding: 0 14px; }
-.intro h2 { grid-column: 1 / 6; } .intro p { grid-column: 7 / 12; margin: 0; align-self: end; font-size: var(--step-body); }
-.acc { display: flex; height: 360px; border-radius: var(--r); overflow: hidden; }
-.stage { flex: 1 1 0; min-width: 0; position: relative; transition: flex-grow .45s var(--ease); }
-.stage[data-open] { flex-grow: 5; }
-.stage button { all: unset; position: absolute; inset: 0; cursor: pointer; }
-.stage .name { position: absolute; left: 22px; bottom: 22px; font: 700 20px/1 Jost, sans-serif; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; transition: opacity .2s; }
-.stage .open { position: absolute; inset: 0; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; pointer-events: none; }
-.stage .open h3 { font: 700 clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem)/1 Jost, sans-serif; letter-spacing: -.02em; text-transform: uppercase; margin: 0; }
-.stage .open p { margin: 0; max-width: 34ch; }
-.stage[data-open] .name { opacity: 0; } .stage[data-open] .open { opacity: 1; visibility: visible; transition: opacity .25s .2s, visibility 0s .2s; }
-.s1 { background: var(--t1); } .s2 { background: var(--t2); } .s3 { background: var(--t3); } .s4 { background: var(--t4); color: var(--accent-ink); }
-code { font: inherit; font-weight: 500; }
+/* demo */
+.demo { max-width: 880px; margin: 64px auto 0; padding: 0 22px; }
+.site { background: #15161a; border-radius: 18px; overflow: hidden; position: relative; text-align: left; font-size: 14px; color: #e6e8ec; }
+.site .bar { display: flex; gap: 8px; align-items: center; padding: 14px 18px; background: #1f2026; }
+.site .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3b42; }
+.site .bar span { margin-left: 12px; color: #8a8d96; font-size: 13px; }
+.site .body { display: grid; grid-template-columns: 1fr 170px; gap: 14px; padding: 18px; }
+.video { aspect-ratio: 16/9; background: #000; border-radius: 10px; display: grid; place-items: center; }
+.video::after { content: ""; border-left: 22px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; opacity: .9; }
+.side { display: grid; gap: 14px; align-content: start; }
+.junk { transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.ad { border-radius: 10px; display: grid; place-items: center; font-weight: 700; text-align: center; padding: 10px; }
+.ad.wide { background: #9c4f12; color: #fff; height: 64px; margin-top: 14px; }
+.ad.box { background: #a3154f; color: #fff; height: 110px; font-size: 12px; }
+.ad.box.g { background: #1f6b2a; }
+.pop { position: absolute; inset: 0; background: rgba(0,0,0,.5); display: grid; place-items: center; }
+.pop div { background: #fff; color: #111; border-radius: 14px; padding: 22px 28px; text-align: center; }
+.pop b { display: block; font-size: 18px; margin-bottom: 4px; }
+.cookie { position: absolute; left: 14px; right: 14px; bottom: 14px; background: #fff; color: #111; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cookie span { background: #111; color: #fff; border-radius: 8px; padding: 6px 12px; font-size: 12px; white-space: nowrap; }
+.clean .junk { opacity: 0; transform: scale(.97); pointer-events: none; }
+.toggle { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 14px; margin-top: 32px; font-size: 17px; color: var(--night-ink); }
+.toggle i { width: 51px; height: 31px; border-radius: 16px; background: #39393d; position: relative; transition: background .25s; flex: none; }
+.toggle i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; transition: transform .25s var(--ease); }
+.toggle[aria-checked="true"] i { background: #30d158; }
+.toggle[aria-checked="true"] i::after { transform: translateX(20px); }
 
-/* cta row */
-.cta { display: grid; grid-template-columns: 2fr 8fr 2fr; gap: var(--gap); margin: 0 calc(var(--edge) * -1); }
-.cta > * { height: 360px; }
-.cta .flank-l { border-radius: 0 var(--r) var(--r) 0; } .cta .flank-r { border-radius: var(--r) 0 0 var(--r); background: var(--t3); }
-.cta .main-tile { background: var(--accent); color: var(--accent-ink); border-radius: var(--r); padding: 40px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; }
-.cta .copy-col { display: flex; flex-direction: column; align-items: start; gap: 22px; }
-.cta .icons { display: flex; gap: 16px; }
-.cta .icons a { display: block; width: clamp(96px, 9vw, 140px); aspect-ratio: 1; border-radius: var(--r); background: var(--white); padding: 18px; transition: transform .25s var(--ease); }
-.cta .icons a:hover { transform: translateY(-4px) rotate(-2deg); }
-.cta .icons img { width: 100%; height: 100%; }
-.cta h2 { font-size: clamp(2rem, 1.3rem + 2vw, 3rem); }
-.cta p { margin: 0; max-width: 40ch; }
+/* install */
+.install { padding: 140px 0; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; max-width: 980px; margin: 64px auto 0; padding: 0 22px; }
+.steps b { display: block; font-size: 21px; font-weight: 600; margin-bottom: 6px; letter-spacing: -.02em; }
+.steps p { margin: 0; color: var(--muted); }
+code { font: inherit; color: var(--ink); font-weight: 500; }
 
 /* footer */
-footer { padding: 72px 0 var(--edge); }
-.blocks { display: flex; gap: 4px; align-items: flex-end; height: 34svh; min-height: 220px; }
-.blocks span { flex: 1; display: grid; place-items: center; border-radius: var(--r); font: 700 clamp(3rem, 9vw, 9rem)/1 Jost, sans-serif; color: var(--bg); }
-.blocks span:nth-child(1) { height: 100%; background: var(--accent); } .blocks span:nth-child(2) { height: 72%; background: var(--white); }
-.blocks span:nth-child(3) { height: 88%; background: var(--t4); } .blocks span:nth-child(4) { height: 62%; background: var(--white); }
-.blocks span:nth-child(5) { height: 94%; background: var(--accent); } .blocks span:nth-child(6) { height: 70%; background: var(--t4); }
-.blocks span:nth-child(7) { height: 84%; background: var(--white); }
-.foot { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); padding: 56px 14px 0; font-size: var(--step-small); }
-.foot nav { grid-column: 1 / 9; display: flex; gap: 32px; flex-wrap: wrap; }
-.foot nav a { text-decoration: none; color: var(--muted); transition: color .2s; } .foot nav a:hover { color: var(--ink); }
-.foot .copy { grid-column: 9 / 13; text-align: right; color: var(--muted); }
+footer { background: #f5f5f7; color: var(--muted); font-size: 13px; }
+footer .in { max-width: 980px; margin: 0 auto; padding: 24px 22px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 20px; }
+footer a:hover { color: var(--ink); text-decoration: underline; }
 
-/* entrance */
-.js .rise { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 75ms); }
-.js .rise.in { opacity: 1; transform: none; }
-
+/* motion */
+.js .fade { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
+.js .fade.in { opacity: 1; transform: none; }
+.js .grow { transform: scale(.94); opacity: 0; transition: transform 1.2s var(--ease), opacity 1s var(--ease); }
+.js .grow.in { transform: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-  .js .rise { opacity: 1; transform: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+  .js .fade, .js .grow { opacity: 1; transform: none; }
 }
 
-/* ---------- tablet ---------- */
-@media (max-width: 1100px) {
-  .rail-l { grid-column: 1 / 4; } .centre { grid-column: 4 / 11; }
-  .cta h2 { font-size: clamp(1.75rem, 3.6vw, 3rem); }
-  .cta .icons a { width: 88px; padding: 12px; }
-  .rail-r .tile b { font-size: 1.5rem; }
-}
-/* ---------- phone ---------- */
-@media (max-width: 700px) {
-  :root { --gap: 6px; --edge: 16px; }
-  .statement h1 { font-size: 1.875rem; }
-  .statement { padding: 22px 18px; }
-  .hero { grid-template-rows: 110px auto auto; height: auto; min-height: 0; }
-  .band span { font-size: 15.5vw; }
-  .links { grid-template-columns: 1fr 1fr; }
-  .main { grid-template-columns: 1fr 1fr; }
-  .centre { grid-column: 1 / -1; order: -1; }
-  .centre { aspect-ratio: auto; }
-  .centre img { position: static; aspect-ratio: 4 / 3; height: auto; }
-  .statement { position: static; width: auto; border-radius: 0; }
-  .rail-l { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; grid-template-rows: none; }
-  .rail-l .photo { aspect-ratio: 3 / 4; }
-  .pics .photo { aspect-ratio: 3 / 4; }
-  .marquee { padding-top: 80px; }
-  .rail-r { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); grid-template-rows: none; }
-  .rail-r .tile { min-height: 96px; }
-  .rail-r .go { grid-column: span 2; }
-  section { padding-top: 96px; }
-  .head-row { flex-direction: column; align-items: start; padding: 0; }
-  .shelf { grid-template-columns: 1fr; }
-  .tabs { grid-template-columns: 1fr 1fr; position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 6px 0; }
-  .panel { grid-template-columns: 1fr; }
-  .bands, .pics { grid-column: 1 / -1; }
-  .bands div { grid-template-columns: 1fr; gap: 2px; } .bands span { text-align: left; }
-  .demo { grid-template-columns: 1fr; }
-  .site { min-height: 420px; }
+@media (max-width: 734px) {
+  .nav .links { gap: 18px; } .nav .links .opt { display: none; }
+  .hero { padding-top: 64px; }
+  h1 { font-size: 30px; } h1 br { display: none; }
+  .light, .dark { padding: 96px 0; } .light { margin-top: 96px; }
+  .shot, .demo { margin-top: 40px; }
+  .shot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; } .shot img, .site { border-radius: 12px; }
+  .facts { grid-template-columns: 1fr; gap: 28px; margin-top: 56px; }
   .site .body { grid-template-columns: 1fr 90px; }
-  .ad.box { height: 80px; font-size: 11px; }
-  .intro { grid-template-columns: 1fr; gap: 16px; padding: 0; } .intro h2, .intro p { grid-column: 1; }
-  .acc { flex-direction: column; height: auto; }
-  .stage { flex: none; min-height: 64px; }
-  .stage .name { writing-mode: horizontal-tb; transform: none; font-size: 18px; top: 22px; bottom: auto; }
-  .stage[data-open] { min-height: 230px; }
-  .cta { grid-template-columns: 1fr 1fr; margin: 0; }
-  .cta .icons a { width: 80px; padding: 12px; }
-}
-@media (max-width: 600px) {
-  .cta .main-tile { grid-template-columns: 1fr; }
-  .cta .main-tile { grid-column: 1 / -1; order: -1; height: auto; min-height: 300px; padding: 28px; }
-  .cta .flank-l, .cta .flank-r { height: 120px; border-radius: var(--r); }
-  footer { padding-top: 64px; }
-  .tab { padding: 10px; gap: 10px; } .tab img { width: 28px; height: 28px; }
-  .blocks { height: 22svh; min-height: 140px; }
-  .foot { grid-template-columns: 1fr; padding: 40px 0 0; gap: 20px; }
-  .foot nav, .foot .copy { grid-column: 1; text-align: left; }
+  .ad.box { height: 70px; font-size: 10px; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  .install { padding: 96px 0; }
 }
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
 
-<div class="page">
-
-<header class="hero">
-  <div class="tile band" aria-hidden="true"><span>Extensions</span></div>
-  <nav class="links" aria-label="Main">
-    <a href="#extensions">Extensions <span class="arrow">→</span></a>
-    <a href="#try">Try the blocker <span class="arrow">→</span></a>
-    <a href="#install">Install <span class="arrow">→</span></a>
-    <a href="https://github.com/renthelautomations/chrome-extensions">GitHub <span class="arrow">↗</span></a>
-  </nav>
-  <div class="main">
-    <div class="rail-l">
-      <div class="tile photo"><img src="assets/ad-popup-blocker/screenshot-2.png" width="640" height="1230" alt="Ad & Popup Blocker popup in dark mode"></div>
-      <div class="tile photo"><img src="assets/maps-lead-scraper/popup.png" width="720" height="1170" alt="Lead Scraper popup after a search for dentists in Austin"></div>
-    </div>
-    <div class="tile centre">
-      <img src="assets/maps-lead-scraper/dashboard.png" width="2160" height="1290" alt="Maps Lead Scraper dashboard with 152 dental leads">
-      <div class="statement">
-        <h1>Chrome extensions that do the busywork.</h1>
-        <p>Free. Pull leads from Google Maps. Block ads and pop-ups.</p>
-      </div>
-    </div>
-    <div class="rail-r">
-      <div class="tile c1"><b>152</b><span>leads in one search</span></div>
-      <div class="tile c2"><b>11</b><span>ads gone on one page</span></div>
-      <div class="tile c3"><b>$0</b><span>forever</span></div>
-      <div class="tile c4"><b>2</b><span>extensions</span></div>
-      <a class="tile go" href="#extensions"><b>Get them <span class="arrow">↓</span></b></a>
-    </div>
+<header class="nav">
+  <div class="in">
+    <a class="mark" href="#">Renthel</a>
+    <nav class="links" aria-label="Main">
+      <a href="#lead-scraper">Lead Scraper</a>
+      <a href="#ad-blocker">Ad Blocker</a>
+      <a class="opt" href="#install">Install</a>
+      <a href="https://github.com/renthelautomations/chrome-extensions">GitHub</a>
+    </nav>
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Leads in <i>·</i> Ads out <i>·</i></span><span>Leads in <i>·</i> Ads out <i>·</i></span>
-    <span>Leads in <i>·</i> Ads out <i>·</i></span><span>Leads in <i>·</i> Ads out <i>·</i></span>
-  </div>
-</div>
-
-<section id="extensions" aria-labelledby="ext-h">
-  <div class="head-row">
-    <h2 id="ext-h" class="rise"><span class="soft">Two tools.</span>Zero busywork.</h2>
-    <a class="btn rise" style="--i:1" href="https://github.com/renthelautomations">All on GitHub <span class="arrow">↗</span></a>
-  </div>
-  <div class="shelf">
-    <div class="tabs" role="tablist" aria-label="Extensions">
-      <button class="tab rise" role="tab" id="t-maps" aria-controls="p-maps" aria-selected="true">
-        <img src="assets/maps-lead-scraper/icon.png" alt=""><span><b>Lead Scraper</b><small>v1.0 · MIT</small></span>
-      </button>
-      <button class="tab rise" style="--i:1" role="tab" id="t-ads" aria-controls="p-ads" aria-selected="false" tabindex="-1">
-        <img src="assets/ad-popup-blocker/icon.png" alt=""><span><b>Ad Blocker</b><small>v2.0 · GPL-3.0</small></span>
-      </button>
-    </div>
-
-    <div class="panel" id="p-maps" role="tabpanel" aria-labelledby="t-maps">
-      <div class="bands">
-        <div class="rise"><b>Scrape a Maps search</b><span>One click, every result</span></div>
-        <div class="rise" style="--i:1"><b>Emails, phones, socials</b><span>Found for you</span></div>
-        <div class="rise" style="--i:2"><b>Website health</b><span>Down, no HTTPS, none</span></div>
-        <div class="rise" style="--i:3"><b>To Google Sheets</b><span>Or CSV</span></div>
-        <div class="act rise" style="--i:4"><a class="btn" href="https://github.com/renthelautomations/google-maps-lead-scraper/releases/latest">Download Lead Scraper <span class="arrow">↓</span></a><a class="plain" href="https://github.com/renthelautomations/google-maps-lead-scraper">Source</a></div>
-      </div>
-      <div class="pics">
-        <div class="tile photo rise" style="--i:1"><img src="assets/maps-lead-scraper/popup.png" width="720" height="1170" alt="Lead Scraper popup after scraping 23 leads" loading="lazy"></div>
-        <div class="tile photo rise" style="--i:2"><img src="assets/maps-lead-scraper/lead-details.png" width="2160" height="1290" alt="Lead detail panel for a dental clinic" loading="lazy" style="object-position: 92% top"></div>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="fade">Chrome extensions <br>that do the busywork.</h1>
+      <p class="sub fade" style="--i:1">Free. Open source. No sign-up.</p>
+      <div class="ctas fade" style="--i:2">
+        <a class="btn" href="#lead-scraper">See the extensions</a>
+        <a class="more" href="#install">How to install</a>
       </div>
     </div>
+    <div class="shot grow"><img src="assets/maps-lead-scraper/dashboard.png" width="2160" height="1290" alt="Maps Lead Scraper dashboard with 152 leads"></div>
+  </section>
 
-    <div class="panel" id="p-ads" role="tabpanel" aria-labelledby="t-ads">
-      <div class="bands">
-        <div><b>Ads and trackers</b><span>EasyPrivacy list</span></div>
-        <div><b>Pop-ups and overlays</b><span>Closed before you see them</span></div>
-        <div><b>Cookie banners</b><span>"Reject all", clicked</span></div>
-        <div><b>Fake CAPTCHA scams</b><span>Warned on the spot</span></div>
-        <div class="act"><a class="btn" href="https://github.com/renthelautomations/ad-popup-blocker/releases/latest">Download Ad Blocker <span class="arrow">↓</span></a><a class="plain" href="https://github.com/renthelautomations/ad-popup-blocker">Source</a></div>
-      </div>
-      <div class="pics">
-        <div class="tile photo"><img src="assets/ad-popup-blocker/screenshot-1.png" width="640" height="1230" alt="Ad Blocker popup in light mode" loading="lazy"></div>
-        <div class="tile photo"><img src="assets/ad-popup-blocker/screenshot-3.png" width="1280" height="800" alt="Scam warning over a fake verify-you-are-human page" loading="lazy" style="object-position: center top"></div>
+  <section class="light" id="lead-scraper">
+    <div class="wrap">
+      <img class="icon fade" src="assets/maps-lead-scraper/icon.png" width="128" height="128" alt="">
+      <h2 class="fade" style="--i:1">Lead Scraper</h2>
+      <p class="sub fade" style="--i:2">Google Maps in. Clean leads out.</p>
+      <div class="ctas fade" style="--i:3">
+        <a class="btn" href="https://github.com/renthelautomations/google-maps-lead-scraper/releases/latest">Download</a>
+        <a class="more" href="https://github.com/renthelautomations/google-maps-lead-scraper">Learn more</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="try" aria-labelledby="try-h">
-  <div class="head-row" style="justify-content:start">
-    <div>
-      <h2 id="try-h" class="rise">Try the blocker</h2>
-      <p class="lede rise" style="--i:1">Flip a switch. Watch the junk go.</p>
+    <div class="shot grow"><img src="assets/maps-lead-scraper/lead-details.png" width="2160" height="1290" alt="Lead details with phone, rating, hours and address" loading="lazy"></div>
+    <div class="facts">
+      <div class="fade"><b>One click</b><span>Every result in a search</span></div>
+      <div class="fade" style="--i:1"><b>Contacts</b><span>Emails, phones, socials</span></div>
+      <div class="fade" style="--i:2"><b>Sheets</b><span>Or CSV, ready to use</span></div>
     </div>
-  </div>
-  <div class="demo">
-    <div class="site rise" data-ui aria-label="Sample website full of ads">
-      <div class="bar">MovieSite <small>moviesite.test</small></div>
-      <div class="body">
-        <div>
-          <div class="video"></div>
-          <div class="ad banner" data-k="ads">HOT DEALS · CLICK HERE</div>
+  </section>
+
+  <section class="dark" id="ad-blocker">
+    <div class="wrap">
+      <img class="icon fade" src="assets/ad-popup-blocker/icon.png" width="128" height="128" alt="">
+      <h2 class="fade" style="--i:1">Ad Blocker</h2>
+      <p class="sub fade" style="--i:2">The web, minus the junk.</p>
+      <div class="ctas fade" style="--i:3">
+        <a class="btn" href="https://github.com/renthelautomations/ad-popup-blocker/releases/latest">Download</a>
+        <a class="more" href="https://github.com/renthelautomations/ad-popup-blocker">Learn more</a>
+      </div>
+    </div>
+    <div class="demo grow">
+      <div class="site" id="site" data-ui aria-label="Sample website with ads">
+        <div class="bar"><i></i><i></i><i></i><span>moviesite.test</span></div>
+        <div class="body">
+          <div><div class="video"></div><div class="ad wide junk">HOT DEALS · CLICK HERE</div></div>
+          <div class="side"><div class="ad box junk">YOU WON A FREE PHONE</div><div class="ad box g junk">LOSE 10 KG FAST</div></div>
         </div>
-        <div class="side">
-          <div class="ad box" data-k="ads">YOU WON A FREE PHONE</div>
-          <div class="ad box alt" data-k="ads">LOSE 10 KG FAST</div>
-        </div>
+        <div class="cookie junk">We use cookies for everything. <span>Accept all</span></div>
+        <div class="pop junk"><div><b>Wait! Don't go</b>Claim your prize now.</div></div>
       </div>
-      <div class="notif" data-k="notif"><b>moviesite.test wants to</b>Show notifications · Allow · Block</div>
-      <div class="cookie" data-k="cookie">We use cookies for everything. <span>Accept all</span></div>
-      <div class="pop" data-k="pop"><div><b>Wait! Don't go</b>Claim your prize in 30 seconds.</div></div>
     </div>
-    <div class="controls rise" style="--i:1">
-      <div class="count" aria-live="polite"><span id="n">0</span> blocked</div>
-      <div class="count-label">on this page</div>
-      <button class="switch" role="switch" aria-checked="false" data-k="pop">Pop-ups <i></i></button>
-      <button class="switch" role="switch" aria-checked="false" data-k="cookie">Cookie banners <i></i></button>
-      <button class="switch" role="switch" aria-checked="false" data-k="ads">Ads <i></i></button>
-      <button class="switch" role="switch" aria-checked="false" data-k="notif">Notification prompts <i></i></button>
-      <a class="btn" href="https://github.com/renthelautomations/ad-popup-blocker/releases/latest">Get the real one <span class="arrow">↓</span></a>
+    <div class="wrap">
+      <button class="toggle" role="switch" aria-checked="false" id="toggle"><i></i><span>Turn on Ad Blocker</span></button>
     </div>
-  </div>
-</section>
+    <div class="facts">
+      <div class="fade"><b>Ads</b><span>And trackers, gone</span></div>
+      <div class="fade" style="--i:1"><b>Pop-ups</b><span>Closed before you see them</span></div>
+      <div class="fade" style="--i:2"><b>Scams</b><span>Fake CAPTCHAs flagged</span></div>
+    </div>
+  </section>
 
-<section id="install" aria-labelledby="inst-h">
-  <div class="intro">
-    <h2 id="inst-h" class="rise">Install in a minute</h2>
-    <p class="rise" style="--i:1">Works the same for both. No store, no account.</p>
-  </div>
-  <div class="acc rise">
-    <div class="stage s1" data-open><button aria-expanded="true" aria-controls="o1"><span class="sr">Download</span></button><span class="name" aria-hidden="true">Download</span>
-      <div class="open" id="o1"><h3>Download</h3><p>Grab the <code>.zip</code> from the extension's latest release.</p></div></div>
-    <div class="stage s2"><button aria-expanded="false" aria-controls="o2"><span class="sr">Unzip</span></button><span class="name" aria-hidden="true">Unzip</span>
-      <div class="open" id="o2"><h3>Unzip</h3><p>Extract it to a folder you'll keep.</p></div></div>
-    <div class="stage s3"><button aria-expanded="false" aria-controls="o3"><span class="sr">Developer mode</span></button><span class="name" aria-hidden="true">Developer mode</span>
-      <div class="open" id="o3"><h3>Developer mode</h3><p>Open <code>chrome://extensions</code> and switch it on, top right.</p></div></div>
-    <div class="stage s4"><button aria-expanded="false" aria-controls="o4"><span class="sr">Load unpacked</span></button><span class="name" aria-hidden="true">Load unpacked</span>
-      <div class="open" id="o4"><h3>Load unpacked</h3><p>Pick the unzipped folder. Pin it. Done.</p></div></div>
-  </div>
-</section>
-
-<section aria-labelledby="cta-h">
-  <div class="cta">
-    <div class="tile photo flank-l"><img src="assets/maps-lead-scraper/popup-dark.png" width="720" height="1106" alt="Lead Scraper popup in dark mode" loading="lazy"></div>
-    <div class="main-tile rise">
-      <div class="copy-col">
-        <h2 id="cta-h">Both free.<br>Both yours.</h2>
-        <p>Open source, no sign-up, no limits.</p>
-        <a class="btn dark" href="https://github.com/renthelautomations">Get them on GitHub <span class="arrow">↗</span></a>
-      </div>
-      <div class="icons">
-        <a href="https://github.com/renthelautomations/google-maps-lead-scraper/releases/latest" aria-label="Download Lead Scraper"><img src="assets/maps-lead-scraper/icon.png" alt=""></a>
-        <a href="https://github.com/renthelautomations/ad-popup-blocker/releases/latest" aria-label="Download Ad Blocker"><img src="assets/ad-popup-blocker/icon.png" alt=""></a>
-      </div>
+  <section class="install" id="install">
+    <div class="wrap">
+      <h2 class="fade">Install in a minute.</h2>
+      <p class="sub fade" style="--i:1">Same four steps for both.</p>
     </div>
-    <div class="flank-r" aria-hidden="true"></div>
-  </div>
-</section>
+    <div class="steps">
+      <div class="fade"><b>Download</b><p>Get the <code>.zip</code> from the latest release.</p></div>
+      <div class="fade" style="--i:1"><b>Unzip</b><p>Keep the folder somewhere safe.</p></div>
+      <div class="fade" style="--i:2"><b>Developer mode</b><p>Turn it on in <code>chrome://extensions</code>.</p></div>
+      <div class="fade" style="--i:3"><b>Load unpacked</b><p>Pick the folder. Done.</p></div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <div class="blocks" role="img" aria-label="Renthel"><span>R</span><span>E</span><span>N</span><span>T</span><span>H</span><span>E</span><span>L</span></div>
-  <div class="foot">
+  <div class="in">
+    <span>© 2026 Renthel Automations</span>
     <nav aria-label="Footer">
       <a href="https://github.com/renthelautomations/google-maps-lead-scraper">Lead Scraper</a>
       <a href="https://github.com/renthelautomations/ad-popup-blocker">Ad Blocker</a>
       <a href="https://github.com/renthelautomations/chrome-extensions/issues">Request a tool</a>
-      <a href="https://github.com/renthelautomations">GitHub</a>
     </nav>
-    <div class="copy">© 2026 Renthel Automations</div>
   </div>
 </footer>
 
-</div>
-
 <script>
-// tabs
-const tabs = [...document.querySelectorAll('.tab')];
-const select = t => tabs.forEach(x => {
-  const on = x === t;
-  x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
-  document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+const t = document.getElementById('toggle'), site = document.getElementById('site');
+t.addEventListener('click', () => {
+  const on = t.getAttribute('aria-checked') !== 'true';
+  t.setAttribute('aria-checked', on);
+  site.classList.toggle('clean', on);
+  t.querySelector('span').textContent = on ? 'Ad Blocker is on' : 'Turn on Ad Blocker';
 });
-tabs.forEach((t, i) => {
-  t.addEventListener('click', () => select(t));
-  t.addEventListener('keydown', e => {
-    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); e.preventDefault(); }
-  });
-});
-select(tabs[0]);
-
-// live demo
-const n = document.getElementById('n');
-document.querySelectorAll('.switch').forEach(s => s.addEventListener('click', () => {
-  const on = s.getAttribute('aria-checked') !== 'true';
-  s.setAttribute('aria-checked', on);
-  document.querySelectorAll('.site [data-k="' + s.dataset.k + '"]').forEach(el => el.classList.toggle('gone', on));
-  n.textContent = document.querySelectorAll('.site .gone').length;
-}));
-
-// accordion
-const stages = [...document.querySelectorAll('.stage')];
-stages.forEach(st => st.querySelector('button').addEventListener('click', () => stages.forEach(x => {
-  const on = x === st; x.toggleAttribute('data-open', on);
-  x.querySelector('button').setAttribute('aria-expanded', on);
-})));
-
-// entrances
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-document.querySelectorAll('.rise').forEach(el => io.observe(el));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.fade, .grow').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
